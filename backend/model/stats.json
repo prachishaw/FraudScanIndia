@@ -1,0 +1,10 @@
+{
+  "accuracy": 0.915,
+  "training_samples": 4000,
+  "feature_importances": {
+    "amount": 0.4684654411922512,
+    "procedure_code": 0.06508779010865072,
+    "hospital_type": 0.18017191446293748,
+    "insurance_status": 0.2862748542361606
+  }
+}

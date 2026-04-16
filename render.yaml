@@ -1,0 +1,23 @@
+services:
+  - type: web_service
+    name: detect-with-heart-backend
+    env: python
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: ./build_backend.sh
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+
+  - type: static_site
+    name: detect-with-heart-frontend
+    env: static
+    plan: free
+    region: oregon
+    branch: main
+    root: .
+    buildCommand: npm install && npm run build
+    publishPath: dist
+    autoDeploy: true
+
