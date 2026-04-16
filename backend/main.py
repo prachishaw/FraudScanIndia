@@ -13,10 +13,16 @@ print("🔥 CORRECT FILE RUNNING")
 app = FastAPI()
 
 # ✅ CORS
+origins = [
+    "https://fraud-scan-india.vercel.app",  # Your Vercel URL
+    "http://localhost:5173",                # For local testing (Vite)
+    "http://localhost:3000",                # For local testing (alternative)
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=False,
+    allow_origins=origins,
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
